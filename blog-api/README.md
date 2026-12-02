@@ -9,13 +9,12 @@ Proyecto de la materia **Desarrollo de Backend con Frameworks Modernos**.
 - PHP 8.4 o superior
 - Laravel 13
 - Laravel Sanctum 4
-- PostgreSQL
+- SQLite (PostgreSQL como alternativa)
 
 ## Requisitos
 
-- PHP con las extensiones `pdo_pgsql` y `pdo_sqlite` habilitadas (la segunda solo para las pruebas)
+- PHP con la extensión `pdo_sqlite` habilitada (`pdo_pgsql` si se usa PostgreSQL)
 - Composer 2
-- PostgreSQL
 - Git
 
 ## Instalación
@@ -43,24 +42,16 @@ Proyecto de la materia **Desarrollo de Backend con Frameworks Modernos**.
 
 ## Base de datos
 
-1. Crear la base de datos en PostgreSQL:
+El proyecto usa SQLite por defecto (`DB_CONNECTION=sqlite` en `.env.example`), por lo que no requiere un servidor de base de datos.
+
+1. Crear el archivo de la base de datos:
 
    ```bash
-   psql -U postgres -c "CREATE DATABASE blog_api;"
+   type nul > database\database.sqlite      # Windows (cmd)
+   touch database/database.sqlite           # Linux / macOS
    ```
 
-2. Configurar la conexión en el archivo `.env`:
-
-   ```env
-   DB_CONNECTION=pgsql
-   DB_HOST=127.0.0.1
-   DB_PORT=5432
-   DB_DATABASE=blog_api
-   DB_USERNAME=postgres
-   DB_PASSWORD=tu_contraseña
-   ```
-
-3. Crear las tablas y cargar los datos de prueba:
+2. Crear las tablas y cargar los datos de prueba:
 
    ```bash
    php artisan migrate --seed
@@ -71,6 +62,19 @@ Proyecto de la materia **Desarrollo de Backend con Frameworks Modernos**.
    ```bash
    php artisan migrate:fresh --seed
    ```
+
+### Alternativa: PostgreSQL
+
+Crear la base de datos con `psql -U postgres -c "CREATE DATABASE blog_api;"`, configurar la conexión en `.env` y ejecutar `php artisan migrate --seed`:
+
+```env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=blog_api
+DB_USERNAME=postgres
+DB_PASSWORD=tu_contraseña
+```
 
 ## Datos de prueba
 
